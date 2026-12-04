@@ -1,0 +1,68 @@
+/* Pages de texte (assistance, confidentialité, conditions), dans le style de l'accueil. */
+:root { --fond: #0b0c0f; --carte: #14161b; --trait: #262931; --texte: #eef0f3; --doux: #9aa0aa; --rouge: #ff2d3a; }
+body { background: var(--fond); color: var(--texte); }
+.nav { background: rgba(11, 12, 15, .78); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); box-shadow: 0 1px 0 var(--trait); }
+.nav a.actif { color: var(--rouge); opacity: 1; }
+.langue { border: 1px solid var(--trait); border-radius: 99px; padding: 3px 10px; font-size: 12px; letter-spacing: .08em; }
+
+.tete { position: relative; overflow: hidden; padding: 150px 16px 56px; border-bottom: 1px solid var(--trait);
+  background: radial-gradient(60% 90% at 85% 0%, rgba(255, 45, 58, .16), transparent 60%); }
+.tete .interieur, .contenu { max-width: 760px; margin: 0 auto; }
+.sur { font: 700 13px/1 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--rouge); margin: 0 0 16px; }
+.tete h1 { font: 800 italic clamp(48px, 9vw, 92px)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; margin: 0; }
+.tete p { color: var(--doux); margin: 22px 0 0; max-width: 600px; font-size: 18px; }
+
+.contenu { padding: 40px 16px 80px; }
+.contenu > p:first-child { font-size: 19px; }
+.contenu h2 { display: flex; align-items: baseline; gap: 14px; font: 700 clamp(28px, 4vw, 36px)/1.05 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 56px 0 16px; }
+.contenu h2::before { content: counter(section, decimal-leading-zero); counter-increment: section; font: 600 14px/1 Inter, sans-serif; letter-spacing: .12em; color: var(--rouge); }
+.contenu { counter-reset: section; }
+.contenu p, .contenu li, .contenu td { color: #cfd3da; }
+.contenu strong { color: var(--texte); }
+.contenu a { color: var(--rouge); text-decoration: none; border-bottom: 1px solid rgba(255, 45, 58, .4); }
+.contenu a:hover { border-bottom-color: var(--rouge); }
+
+/* Les listes : un trait rouge à la place du point. */
+.contenu ul { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+.contenu ul li { position: relative; padding: 14px 16px 14px 42px; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; }
+.contenu ul li::before { content: ""; position: absolute; left: 17px; top: 1.45em; width: 12px; height: 2px; border-radius: 2px; background: var(--rouge); }
+
+/* Les tableaux : une carte arrondie. */
+.tableau { border: 1px solid var(--trait); border-radius: 16px; overflow: hidden; margin: 16px 0; }
+.tableau table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.tableau th { text-align: left; font: 600 12px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); background: #111317; padding: 14px 16px; }
+.tableau td { padding: 14px 16px; border-top: 1px solid var(--trait); vertical-align: top; }
+.tableau td:first-child { color: var(--texte); font-weight: 600; width: 36%; }
+@media (max-width: 560px) {
+  .tableau table, .tableau tbody, .tableau tr, .tableau td { display: block; width: auto !important; }
+  .tableau thead, .tableau tr:first-child:has(th) { display: none; }
+  .tableau td:first-child { padding-bottom: 2px; }
+  .tableau td + td { border-top: 0; padding-top: 0; }
+}
+
+/* L'encadré de contact. */
+.contact { margin-top: 56px; padding: 26px; border-radius: 20px; background: linear-gradient(120deg, rgba(255, 45, 58, .16), var(--carte) 70%); border: 1px solid var(--trait); }
+.contact h2 { margin-top: 0; }
+.contact h2::before { display: none; }
+
+/* La foire aux questions : une liste qui se déplie. */
+.faq { display: grid; gap: 10px; margin-top: 8px; }
+.faq details { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; transition: border-color .3s, background .3s; }
+.faq details[open] { border-color: #3a3e48; background: #171a20; }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 18px 20px; font-weight: 600; font-size: 17px; color: var(--texte); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; margin-left: auto; width: 10px; height: 10px; border-right: 2px solid var(--rouge); border-bottom: 2px solid var(--rouge); rotate: 45deg; translate: 0 -3px; transition: rotate .35s, translate .35s; }
+.faq details[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.faq details > div { padding: 0 20px 20px; }
+.faq details > div p { margin: 0; }
+/* L'ouverture en douceur, là où le navigateur le permet. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .faq details::details-content { block-size: 0; overflow: hidden; transition: block-size .4s cubic-bezier(.2, .7, .2, 1), content-visibility .4s allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+}
+
+.badge { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 26px; }
+.badge img { height: 48px; width: auto; }
+.badge small { color: var(--doux); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.pied { color: var(--doux); border-top: 1px solid var(--trait); }

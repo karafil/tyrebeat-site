@@ -4,44 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyrebeat · Assistance</title>
-<style>
-  :root { --fond: #ffffff; --texte: #17181c; --doux: #5b5f68; --rouge: #c81e28; --trait: #e3e4e8; }
-  @media (prefers-color-scheme: dark) { :root { --fond: #0c0d10; --texte: #f4f4f6; --doux: #a5a9b1; --rouge: #ff3b45; --trait: #2a2c33; } }
-  body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 30px; margin: 0 0 4px; }
-  h2 { font-size: 20px; margin: 32px 0 8px; color: var(--rouge); }
-  p, li { color: var(--texte); }
-  .doux { color: var(--doux); }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--trait); vertical-align: top; }
-  nav { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 24px; font-size: 15px; }
-  nav a, a { color: var(--rouge); text-decoration: none; }
-  .logo { width: 72px; height: 72px; border-radius: 16px; }
-  .faq h3 { font-size: 17px; margin: 22px 0 4px; }
-</style>
+<meta name="description" content="Une question, un souci, un signalement urgent sur la communauté : les réponses aux questions fréquentes, et nous.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="alternate" hreflang="fr" href="https://tyrebeat.ch/assistance.html">
+<link rel="alternate" hreflang="en" href="https://tyrebeat.ch/en/support.html">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="commun.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<main>
-<nav><a href="index.html">Accueil</a><a href="assistance.html">Assistance</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a></nav>
-<h1>Assistance</h1>
-<p>Une question, un problème, un signalement urgent sur la communauté : écris-nous à <a href="mailto:support@tyrebeat.ch">support@tyrebeat.ch</a>. Nous répondons sous 48 heures, et sous 24 heures pour un contenu signalé.</p>
+<header class="nav">
+  <a class="marque" href="index.html"><img src="assets/logo.png" alt="">TYREBEAT</a>
+  <a class="actif" href="assistance.html">Assistance</a><a class="secondaire" href="confidentialite.html">Confidentialité</a><a class="secondaire" href="conditions.html">Conditions</a>
+  <a class="langue" href="en/support.html" hreflang="en">EN</a>
+</header>
+<section class="tete"><div class="interieur">
+  <p class="sur">Tyrebeat</p>
+  <h1>Assistance</h1>
+  <p>Une question, un souci, un signalement urgent sur la communauté : les réponses aux questions fréquentes, et nous.</p>
+</div></section>
+<main class="contenu">
 <div class="faq">
-<h2>Questions fréquentes</h2>
-<h3>Quels capuchons de pneus marchent avec Tyrebeat ?</h3>
-<p>Les capuchons de valve TPMS Bluetooth courants (familles TPMS1 et compatibles). Associe chaque capuchon à sa roue dans l'onglet Moto. Sans capuchons, l'écran Route propose une démo.</p>
-<h3>L'alerte virage ou le guidage ne parlent pas dans mon casque.</h3>
-<p>Vérifie que l'intercom est relié à l'iPhone en Bluetooth et que le son de l'iPhone n'est pas coupé. Les annonces baissent la musique sans la couper. Dans Moto › Réglages › Virages, « Écouter une annonce » permet d'essayer.</p>
-<h3>Les annonces arrivent trop tôt ou trop tard.</h3>
-<p>Moto › Réglages › Virages › Anticipation des annonces : tôt, normale ou tard.</p>
-<h3>Ça marche sans réseau ?</h3>
-<p>Oui pour les routes de Suisse : alerte virage, itinéraire et guidage. Hors de Suisse, télécharge la région (Moto › Réglages › Virages › Régions hors de Suisse). La carte se garde le long d'un itinéraire, en Wi-Fi.</p>
-<h3>Comment effacer mes données ?</h3>
-<p>Supprimer l'app efface tout ce qui est sur l'iPhone. Ton profil de communauté s'efface dans Moto › Réglages › Communauté, ton profil de conduite dans Moto › Réglages › Profil de conduite.</p>
-<h3>Comment signaler un contenu ou bloquer un motard ?</h3>
-<p>Sur un trajet ou un commentaire, touche « ⋯ » : Signaler, ou Bloquer. La liste des motards bloqués est dans Amis › Communauté sûre.</p>
+  <details><summary>Quels capuchons de pneus marchent avec Tyrebeat ?</summary><div><p>Les capuchons de valve TPMS Bluetooth courants (familles TPMS1 et compatibles). Associe chaque capuchon à sa roue dans l&#x27;onglet Moto. Sans capuchons, l&#x27;écran Route propose une démo.</p></div></details>
+  <details><summary>L&#x27;alerte virage ou le guidage ne parlent pas dans mon casque.</summary><div><p>Vérifie que l&#x27;intercom est relié à l&#x27;iPhone en Bluetooth et que le son de l&#x27;iPhone n&#x27;est pas coupé. Les annonces baissent la musique sans la couper. Dans Moto › Réglages › Virages, « Écouter une annonce » permet d&#x27;essayer.</p></div></details>
+  <details><summary>Les annonces arrivent trop tôt ou trop tard.</summary><div><p>Moto › Réglages › Virages › Anticipation des annonces : tôt, normale ou tard.</p></div></details>
+  <details><summary>Ça marche sans réseau ?</summary><div><p>Oui pour les routes de Suisse : alerte virage, itinéraire et guidage. Hors de Suisse, télécharge la région (Moto › Réglages › Virages › Régions hors de Suisse). La carte se garde le long d&#x27;un itinéraire, en Wi-Fi.</p></div></details>
+  <details><summary>Une alerte de pression s&#x27;est déclenchée, mais mon pneu va bien.</summary><div><p>Le froid et le rythme changent la pression : elle monte en roulant et redescend quand le pneu refroidit, au feu ou dans les bouchons. Tyrebeat compare ses propres mesures avant d&#x27;alerter. Si une alerte te paraît fausse, exporte le trajet (icône de trace, en haut à droite) et envoie-le-nous.</p></div></details>
+  <details><summary>Comment effacer mes données ?</summary><div><p>Supprimer l&#x27;app efface tout ce qui est sur l&#x27;iPhone. Ton profil de communauté s&#x27;efface dans Moto › Réglages › Communauté, ton profil de conduite dans Moto › Réglages › Profil de conduite.</p></div></details>
+  <details><summary>Comment signaler un contenu ou bloquer un motard ?</summary><div><p>Sur un trajet ou un commentaire, touche « ⋯ » : Signaler, ou Bloquer. La liste des motards bloqués est dans Amis › Communauté sûre.</p></div></details>
 </div>
-
+<div class="contact"><h2>Écris-nous</h2><p>À <a href="mailto:support@tyrebeat.ch">support@tyrebeat.ch</a>. Nous répondons sous 48 heures, et sous 24 heures pour un contenu signalé.</p><span class="badge"><img src="assets/app-store.svg" alt="Télécharger dans l'App Store" width="160" height="53"><small>Bientôt disponible</small></span></div>
 </main>
+<footer class="pied">
+  <nav><a href="assistance.html">Assistance</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="en/">English</a></nav>
+  Cartes © contributeurs OpenStreetMap · Météo Open-Meteo.com
+</footer>
 </body>
 </html>

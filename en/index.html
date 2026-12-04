@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyrebeat · The rider's copilot</title>
+<meta name="description" content="Curve alerts in your helmet, voice guidance, live tyre data. Coming soon to iPhone.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="alternate" hreflang="fr" href="https://tyrebeat.ch/">
+<link rel="alternate" hreflang="en" href="https://tyrebeat.ch/en/">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  :root { --fond: #0b0c0f; --carte: #15171c; --trait: #262931; --texte: #f3f4f6; --doux: #9aa0aa; --rouge: #ff2d3a; }
+  body { background: var(--fond); color: var(--texte); }
+  .titre { font: 800 italic clamp(52px, 11vw, 150px)/.86 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
+  .titre em, .rouge { color: var(--rouge); font-style: inherit; }
+  .sur { font: 700 13px/1 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--rouge); margin: 0 0 14px; }
+  .nav.pleine { background: rgba(11, 12, 15, .72); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); box-shadow: 0 1px 0 var(--trait); }
+
+  /* 1. Ouverture : le titre recule, le téléphone se redresse. */
+  .ouverture { height: 260vh; }
+  .ouverture .colle { display: grid; place-items: center; perspective: 1400px; }
+  .ouverture .fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;
+    opacity: calc(.9 - var(--p) * .65); scale: calc(1.18 - var(--p) * .18); }
+  .ouverture .ombre { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 12, 15, .7), rgba(11, 12, 15, .25) 38%, rgba(11, 12, 15, .55) 70%, var(--fond)); }
+  .ouverture .halo { position: absolute; inset: -20%; background: radial-gradient(40% 35% at 50% 62%, rgba(255, 45, 58, calc(.08 + var(--p) * .3)), transparent 70%); }
+  .ouverture .texte { position: absolute; top: 18vh; left: 0; right: 0; text-align: center; padding: 0 16px;
+    opacity: calc(1 - var(--p) * 2.2); translate: 0 calc(var(--p) * -18vh); scale: calc(1 - var(--p) * .15); }
+  .ouverture .texte p { color: var(--doux); font-size: clamp(17px, 2vw, 21px); margin: 26px auto 0; max-width: 520px; }
+  .ouverture .tel { --w: min(330px, 62vw); position: absolute; top: 50%;
+    translate: 0 calc((1 - var(--p)) * 24vh - var(--p) * 50%);
+    rotate: x calc(32deg - var(--p) * 32deg); scale: calc(.82 + var(--p) * .18); }
+  .defile { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--doux); opacity: calc(1 - var(--p) * 6); }
+  .defile::after { content: ""; display: block; width: 1px; height: 36px; margin: 10px auto 0; background: linear-gradient(var(--doux), transparent); animation: goutte 1.8s infinite; }
+  @keyframes goutte { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* 2. La visite : le téléphone reste, les écrans et les textes changent. */
+  .visite { height: 560vh; }
+  .visite .colle { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; max-width: 1120px; margin: 0 auto; padding: 80px 16px 40px; }
+  .visite .tel { --w: min(330px, 30vw); justify-self: end; }
+  .visite .ecran img { opacity: 0; scale: 1.04; transition: opacity .7s ease, scale 1.2s cubic-bezier(.2, .7, .2, 1); }
+  .visite .ecran img.actif { opacity: 1; scale: 1; }
+  .legendes { position: relative; min-height: 340px; }
+  .legende { position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 30px; transition: opacity .6s, translate .8s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+  .legende.actif { opacity: 1; translate: 0 0; }
+  .legende h2 { font: 800 italic clamp(40px, 5.4vw, 72px)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; margin: 0 0 18px; }
+  .legende p { color: var(--doux); font-size: 18px; max-width: 430px; margin: 0; }
+  .points { display: flex; gap: 8px; margin-top: 28px; }
+  .points i { width: 26px; height: 3px; border-radius: 2px; background: var(--trait); overflow: hidden; position: relative; }
+  .points i::after { content: ""; position: absolute; inset: 0; background: var(--rouge); transform: scaleX(0); transform-origin: left; transition: transform .5s; }
+  .visite[data-etape="0"] .points i:nth-child(-n+1)::after, .visite[data-etape="1"] .points i:nth-child(-n+2)::after,
+  .visite[data-etape="2"] .points i:nth-child(-n+3)::after, .visite[data-etape="3"] .points i:nth-child(-n+4)::after,
+  .visite[data-etape="4"] .points i:nth-child(-n+5)::after { transform: scaleX(1); }
+  @media (max-width: 760px) {
+    .visite .colle { grid-template-columns: 1fr; gap: 22px; padding-top: 74px; align-content: start; justify-items: center; text-align: center; }
+    .visite .tel { --w: min(190px, 46vw, calc((100svh - 420px) / 2.2)); justify-self: center; }
+    .visite .colle > div:last-child { width: 100%; max-width: 420px; }
+    .legendes { min-height: 250px; width: 100%; }
+    .legende h2 { font-size: 40px; }
+    .legende p { margin: 0 auto; font-size: 16px; }
+    .points { justify-content: center; }
+  }
+
+  /* La nuit : l'illustration s'ouvre et se rapproche. */
+  .nuit { display: grid; grid-template-columns: .9fr 1.1fr; gap: 6vw; align-items: center; max-width: 1120px; margin: 0 auto; padding: 14vh 16px 0; }
+  .nuit .cadre { border-radius: 30px; overflow: hidden; aspect-ratio: 941 / 1400; clip-path: inset(calc((1 - var(--v)) * 14%) round 30px); }
+  .nuit .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; scale: calc(1.3 - var(--v) * .3); }
+  .nuit p.doux { color: var(--doux); font-size: 19px; max-width: 440px; margin: 26px 0 0; }
+  @media (max-width: 760px) { .nuit { grid-template-columns: 1fr; } .nuit .cadre { max-height: 70vh; aspect-ratio: 4 / 5; } }
+
+  /* 3. Les chiffres. */
+  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1120px; margin: 0 auto; padding: 120px 16px; gap: 24px; text-align: center; }
+  .chiffres b { display: block; font: 800 italic clamp(64px, 10vw, 128px)/1 "Barlow Condensed", sans-serif; }
+  .chiffres span { color: var(--doux); }
+  @media (max-width: 640px) { .chiffres { grid-template-columns: 1fr; padding: 80px 16px; } }
+
+  /* 4. Les cartes. */
+  .cartes { max-width: 1120px; margin: 0 auto; padding: 0 16px 120px; }
+  .cartes > h2 { font: 800 italic clamp(44px, 7vw, 88px)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; margin: 0 0 48px; }
+  .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 26px; padding: 28px; min-height: 230px; display: flex; flex-direction: column;
+    transition: translate .5s cubic-bezier(.2, .7, .2, 1), border-color .4s, opacity .9s, translate .9s; }
+  .carte:hover { border-color: #3a3e48; }
+  .carte .ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 45, 58, .14); color: var(--rouge); display: grid; place-items: center; margin-bottom: auto; }
+  .carte h3 { font: 700 26px/1.05 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 26px 0 8px; }
+  .carte p { color: var(--doux); margin: 0; font-size: 15.5px; }
+  .carte.large { grid-column: span 2; min-height: 300px; background: linear-gradient(90deg, rgba(21, 23, 28, .96) 25%, rgba(21, 23, 28, .15) 75%), url(../assets/i-epingle.jpg) 70% 60% / cover; }
+  .carte.large p { max-width: 330px; }
+  .carte.large.courbe { background: linear-gradient(90deg, rgba(21, 23, 28, .96) 25%, rgba(21, 23, 28, .15) 75%), url(../assets/i-courbe.jpg) 75% 50% / cover; }
+  @media (max-width: 860px) { .grille { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grille { grid-template-columns: 1fr; } .carte.large { grid-column: auto; min-height: 360px; background: linear-gradient(0deg, rgba(21, 23, 28, .97) 38%, rgba(21, 23, 28, .1) 80%), url(../assets/i-epingle.jpg) 75% 0 / auto 62% no-repeat, var(--carte); }
+    .carte.large.courbe { background: linear-gradient(0deg, rgba(21, 23, 28, .97) 38%, rgba(21, 23, 28, .1) 80%), url(../assets/i-courbe.jpg) 80% 0 / auto 62% no-repeat, var(--carte); } }
+
+  /* 5. Partager : deux téléphones qui glissent l'un vers l'autre. */
+  .partage { overflow: hidden; padding: 60px 16px 140px; text-align: center; }
+  .partage .duo { display: flex; justify-content: center; gap: 4vw; margin-top: 56px; }
+  .partage .tel { --w: min(290px, 40vw); }
+  .partage .tel:first-child { translate: calc((1 - var(--v)) * -30vw) calc((1 - var(--v)) * 60px); rotate: calc((1 - var(--v)) * -10deg); }
+  .partage .tel:last-child { translate: calc((1 - var(--v)) * 30vw) calc((1 - var(--v)) * 120px); rotate: calc((1 - var(--v)) * 10deg); }
+
+  .fin { position: relative; overflow: hidden; text-align: center; padding: 26vh 16px 16vh; }
+  .fin > img.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; margin: 0; border-radius: 0; opacity: .7; scale: calc(1.2 - var(--v) * .2); }
+  .fin::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, var(--fond), rgba(11, 12, 15, .35) 40%, rgba(11, 12, 15, .5) 75%, var(--fond)); }
+  .fin > :not(.fond) { position: relative; z-index: 2; }
+  .fin img { width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 30px; }
+  .bouton { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 15px 26px; border-radius: 99px; background: var(--texte); color: #000; font-weight: 600; text-decoration: none; }
+  .pied { color: var(--doux); }
+  .langue { border: 1px solid var(--trait); border-radius: 99px; padding: 3px 10px; font-size: 12px; letter-spacing: .08em; }
+  .badge { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 26px; }
+  .badge img { height: 48px; width: auto; }
+  .badge small { color: var(--doux); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .fin .question { color: var(--doux); margin-top: 22px; }
+  .fin .question a { color: var(--rouge); text-decoration: none; }
+  .defile { display: none; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="marque" href="#"><img src="../assets/logo.png" alt="">TYREBEAT</a>
+  <a class="secondaire" href="#visite">Features</a>
+  <a href="support.html">Support</a>
+  <a class="langue" href="../" hreflang="fr">FR</a>
+</header>
+
+<section class="ouverture" data-scene>
+  <div class="colle">
+    <img class="fond" src="../assets/i-vallee.jpg" alt="">
+    <div class="ombre"></div>
+    <div class="halo"></div>
+    <div class="texte">
+      <h1 class="titre">Curve alerts<br><em>in your helmet</em></h1>
+      <p>Tyrebeat reads the road ahead and speaks up at the right moment. You keep your eyes on the road.</p>
+      <span class="badge"><img src="../assets/app-store.svg" alt="Download on the App Store" width="160" height="53"><small>Coming soon</small></span>
+    </div>
+    <div class="tel"><div class="ecran"><img src="../assets/ecran-route.webp" alt="Tyrebeat's Route screen: left curve in 200 m"></div></div>
+    <div class="defile">Scroll</div>
+  </div>
+</section>
+
+<section class="visite" id="visite" data-scene>
+  <div class="colle" data-etapes>
+    <div class="tel"><div class="ecran">
+      <img data-etape src="../assets/ecran-route.webp" alt="">
+      <img data-etape src="../assets/ecran-itineraire.webp" alt="">
+      <img data-etape src="../assets/ecran-boucle.webp" alt="">
+      <img data-etape src="../assets/ecran-roadtrip.webp" alt="">
+      <img data-etape src="../assets/ecran-moto.webp" alt="">
+    </div></div>
+    <div>
+      <div class="legendes">
+        <div class="legende" data-etape><p class="sur">01 · Curve alert</p><h2>Every hairpin,<br><span class="rouge">called out in time</span></h2><p>The advised speed, based on the curve's radius and on the way you ride. Spoken early enough to brake without surprise.</p></div>
+        <div class="legende" data-etape><p class="sur">02 · Routing</p><h2>Three routes,<br><span class="rouge">your pick</span></h2><p>Fast, twisty or no motorways. Voice guidance with the lane to take and the signposted direction, tunnels included.</p></div>
+        <div class="legende" data-etape><p class="sur">03 · Fun loop</p><h2>Two hours<br><span class="rouge">of curves</span></h2><p>Say how much time you have: Tyrebeat draws a loop from your door and back, along the best roads.</p></div>
+        <div class="legende" data-etape><p class="sur">04 · Road trip</p><h2>The right day<br><span class="rouge">to go</span></h2><p>Weather at the passes when you ride through, the perfect window of the week, stages and breaks.</p></div>
+        <div class="legende" data-etape><p class="sur">05 · Tyres</p><h2>Your tyres,<br><span class="rouge">live</span></h2><p>Pressure and temperature from Bluetooth valve caps, today's pressure for your load and the cold, an alert if a tyre leaks.</p></div>
+      </div>
+      <div class="points"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="nuit" data-vue>
+  <div class="cadre"><img src="../assets/i-nuit.jpg" alt="A rider at night on a mountain road lined in red" loading="lazy"></div>
+  <div>
+    <p class="sur" data-reveal>Tunnels and night</p>
+    <h2 class="titre" data-reveal style="font-size: clamp(48px, 7vw, 96px)">No GPS.<br><em>Still guided.</em></h2>
+    <p class="doux" data-reveal style="--i:2">In a tunnel, Tyrebeat keeps going by dead reckoning from your bike's speed, and calls out the exit before you reach it. The lane to take and the signposted direction, too.</p>
+  </div>
+</section>
+
+<section class="chiffres">
+  <div data-reveal><b><span data-compte="174">0</span></b><span>passes in Switzerland to stamp</span></div>
+  <div data-reveal style="--i:1"><b><span data-compte="10">0</span></b><span>regions: Switzerland and 9 around the Alps</span></div>
+  <div data-reveal style="--i:2"><b><span data-compte="0">0</span></b><span>network needed to guide you in Switzerland</span></div>
+</section>
+
+<section class="cartes">
+  <h2 data-reveal>Made for<br><span class="rouge">the helmet</span></h2>
+  <div class="grille">
+    <div class="carte large" data-reveal><div class="ico">↱</div><h3>The lane, before the junction</h3><p>“Exit seventeen. Interlaken. Take the right lane.” The voice tells you with the first announcement.</p></div>
+    <div class="carte" data-reveal style="--i:1"><div class="ico">⛰</div><h3>Mountain pass passport</h3><p>A stamp for every pass you ride, from Switzerland to the Dolomites.</p></div>
+    <div class="carte" data-reveal><div class="ico">☂</div><h3>Rain and cold</h3><p>Ice warnings in the shade, a reminder to lube your chain after rain.</p></div>
+    <div class="carte large courbe" data-reveal style="--i:1"><div class="ico">⌁</div><h3>The way you take curves</h3><p>Tyrebeat learns it from your rides to tune its advice. Computed on your iPhone, nothing is sent.</p></div>
+    <div class="carte" data-reveal><div class="ico">♥</div><h3>Close circle</h3><p>Your position for the people you choose, and a text if a crash is likely.</p></div>
+    <div class="carte" data-reveal style="--i:1"><div class="ico">☕</div><h3>Time for a break</h3><p>Too long in the saddle, lines getting less smooth: the nearest café.</p></div>
+    <div class="carte" data-reveal style="--i:2"><div class="ico">⚠</div><h3>Gravel, roadworks</h3><p>Reported by riders, announced before you get there.</p></div>
+  </div>
+</section>
+
+<section class="partage" data-vue>
+  <p class="sur" data-reveal>After the ride</p>
+  <h2 class="titre" data-reveal style="font-size: clamp(44px, 8vw, 104px)">Your ride<br><em>as a story</em></h2>
+  <div class="duo">
+    <div class="tel"><div class="ecran"><img src="../assets/ecran-recap.webp" alt="Ride recap at the Furka Pass"></div></div>
+    <div class="tel"><div class="ecran"><img src="../assets/ecran-drone.webp" alt="3D drone flight over the ride"></div></div>
+  </div>
+</section>
+
+<section class="fin" data-vue>
+  <img class="fond" src="../assets/i-route-rouge.jpg" alt="" loading="lazy">
+  <img src="../assets/logo.png" alt="" data-reveal>
+  <h2 class="titre" data-reveal style="font-size: clamp(48px, 9vw, 120px)">Coming soon<br><em>to iPhone</em></h2>
+  <div data-reveal><span class="badge"><img src="../assets/app-store.svg" alt="Download on the App Store" width="160" height="53"><small>Coming soon</small></span></div>
+  <p data-reveal class="question">A question? <a href="support.html">Write to us</a></p>
+</section>
+
+<footer class="pied">
+  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="../">Français</a></nav>
+  Maps © OpenStreetMap contributors · Weather Open-Meteo.com
+</footer>
+<script src="../anim.js"></script>
+</body>
+</html>
