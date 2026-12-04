@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyrebeat · Confidentialité</title>
+<style>
+  :root { --fond: #ffffff; --texte: #17181c; --doux: #5b5f68; --rouge: #c81e28; --trait: #e3e4e8; }
+  @media (prefers-color-scheme: dark) { :root { --fond: #0c0d10; --texte: #f4f4f6; --doux: #a5a9b1; --rouge: #ff3b45; --trait: #2a2c33; } }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; color: var(--rouge); }
+  p, li { color: var(--texte); }
+  .doux { color: var(--doux); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 24px; font-size: 15px; }
+  nav a { color: var(--rouge); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Accueil</a><a href="assistance.html">Assistance</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a></nav>
+<h1>Tyrebeat · Confidentialité</h1>
+<p class="doux">En vigueur le 3 décembre 2026.</p>
+
+<p>Tyrebeat est conçue pour que tes données restent sur ton iPhone. Il n'y a ni publicité, ni pistage, ni outil d'analyse d'audience. Cette page dit ce qui sort de l'iPhone, quand, et pourquoi.</p>
+
+<h2>Ce qui reste sur ton iPhone</h2>
+<ul>
+  <li>Tes trajets : positions GPS, vitesses, pressions et températures des pneus, données de la moto.</li>
+  <li>Tes photos : Tyrebeat les lit pour ton récap de sortie et ne les envoie nulle part. Tu les partages toi-même, si tu veux.</li>
+  <li>Les contacts de ton cercle des proches : le numéro sert au SMS de secours, envoyé par l'app Messages.</li>
+  <li>Ton entretien, tes réglages, tes itinéraires.</li>
+  <li>Ton profil de conduite (la façon dont tu prends tes virages, ton allure selon le type de route) : calculé sur l'iPhone à partir de tes trajets, pour régler les conseils de vitesse en virage et les durées d'itinéraire. Tu peux l'effacer dans Moto › Réglages › Profil de conduite.</li>
+</ul>
+
+<h2>Ce qui passe par ton iCloud</h2>
+<p>Avec ton accord, certaines fonctions utilisent iCloud (Apple CloudKit). Ce qui est dans ton espace iCloud privé, ou partagé seulement avec les personnes que tu invites, n'est pas lisible par nous :</p>
+<ul>
+  <li>Ta position pendant un trajet, partagée avec ton cercle des proches s'il est activé ; l'alerte en cas de chute probable.</li>
+  <li>L'itinéraire et les positions d'une balade de groupe, pour les participants.</li>
+  <li>Les trajets que tu partages avec tes amis (départ et arrivée masqués).</li>
+</ul>
+
+<h2>Ce que tu publies pour la communauté</h2>
+<p>Seulement si tu le fais toi-même, dans la base publique de Tyrebeat (Apple CloudKit) :</p>
+<table>
+  <tr><th>Donnée</th><th>Ce qui est publié</th></tr>
+  <tr><td>Profil</td><td>Un pseudo et ta moto, jamais ton nom.</td></tr>
+  <tr><td>Signalements, état des cols, services des lieux</td><td>Le type, une position arrondie, sans pseudo.</td></tr>
+  <tr><td>Trajets publics et réactions</td><td>La trace (départ et arrivée masqués), les chiffres, ton pseudo.</td></tr>
+  <tr><td>Durée des pneus, pression utilisée</td><td>Des chiffres anonymes, sans lien avec ton profil.</td></tr>
+</table>
+<p>Tu peux retirer un trajet public ou désactiver la communauté à tout moment dans l'app.</p>
+
+<h2>Les services utilisés en temps réel</h2>
+<p>Pour fonctionner, l'app interroge ces services sans compte, sans ton nom, et sans qu'ils gardent ton historique :</p>
+<ul>
+  <li><strong>Open-Meteo</strong> (météo sur l'itinéraire et aux cols) : les coordonnées des points du trajet.</li>
+  <li><strong>OpenFreeMap</strong> (fond de carte) : la zone affichée à l'écran.</li>
+  <li><strong>OpenStreetMap / Overpass</strong> (routes et lieux hors de Suisse, si tu l'actives) : la zone autour de toi.</li>
+  <li><strong>Apple WeatherKit</strong> (météo d'un trajet, avec ton accord) et <strong>Apple Plans</strong> (vol de drone de ta sortie).</li>
+  <li><strong>Spotify</strong>, si tu relies ton compte : uniquement pour piloter ta musique.</li>
+</ul>
+
+<h2>Autorisations demandées</h2>
+<table>
+  <tr><th>Autorisation</th><th>Pourquoi</th></tr>
+  <tr><td>Position</td><td>Distance et kilométrage, alerte virage, guidage, cercle des proches.</td></tr>
+  <tr><td>Bluetooth</td><td>Capuchons de valve des pneus et tableau de bord de la moto.</td></tr>
+  <tr><td>Notifications</td><td>Alertes des pneus, entretien, cercle des proches, fenêtre parfaite du road trip.</td></tr>
+  <tr><td>Photos</td><td>Ajouter tes photos au récap de sortie.</td></tr>
+  <tr><td>Caméra</td><td>Scanner ta moto en 3D.</td></tr>
+  <tr><td>Musique</td><td>Afficher et piloter le morceau en cours.</td></tr>
+</table>
+
+<h2>Effacer tes données</h2>
+<p>Supprimer l'app efface tout ce qui est sur l'iPhone. Les données iCloud se gèrent dans Réglages › ton nom › iCloud. Pour faire effacer ce que tu as publié dans la communauté, écris-nous.</p>
+
+<h2>Contact</h2>
+<p>Écris-nous à <a href="mailto:support@tyrebeat.ch">support@tyrebeat.ch</a>.</p>
+</main>
+</body>
+</html>
