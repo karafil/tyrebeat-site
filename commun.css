@@ -18,7 +18,7 @@ a { color: inherit; }
   background: linear-gradient(145deg, #3b3d44, #15161a 40%, #2a2c32);
   box-shadow: inset 0 0 0 1.5px #55575f, 0 calc(var(--w) * .12) calc(var(--w) * .25) rgba(0, 0, 0, .45); }
 .tel .ecran { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--w) * .135); background: #000; }
-.tel .ecran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tel .ecran img, .tel .ecran video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .tel::after { content: ""; position: absolute; top: calc(var(--w) * .058); left: 50%; translate: -50% 0;
   width: calc(var(--w) * .3); height: calc(var(--w) * .085); border-radius: 99px; background: #000; }
 
